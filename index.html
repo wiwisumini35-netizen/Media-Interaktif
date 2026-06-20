@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Penjelajahan Samudra</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 50%, #0d1b2a 0%, #010811 100%);
+            overflow: hidden;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar for material and quiz container */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(13, 27, 42, 0.5);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e0a96d;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #cca05a;
+        }
+    </style>
+</head>
+<body class="h-full flex items-center justify-center text-slate-100 p-2 md:p-4">
+
+    <!-- Kontainer Utama dengan Rasio 16:9 yang Terkunci & Responsif -->
+    <div class="w-full max-w-7xl aspect-[16/9] bg-slate-900/90 border border-amber-500/30 rounded-2xl shadow-2xl shadow-black/80 flex flex-col overflow-hidden relative backdrop-blur-md">
+        
+        <!-- Header / Navigasi Atas -->
+        <header class="bg-gradient-to-r from-blue-950 via-slate-900 to-amber-950 px-6 py-3 border-b border-amber-500/20 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500/10 border border-amber-500/30 p-2 rounded-lg">
+                    <i class="fa-solid fa-compass text-amber-400 text-xl animate-spin-slow"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg md:text-xl font-bold tracking-wide text-amber-100">PENJELAJAHAN SAMUDRA</h1>
+                    <p class="text-xs text-amber-400/80 font-medium">Sejarah Kelas X SMA • Fase F</p>
+                </div>
+            </div>
+            
+            <div class="text-right hidden sm:block">
+                <span class="text-xs text-slate-400 block">Penyusun:</span>
+                <span class="text-xs md:text-sm font-semibold text-slate-200">Wiwi Sumini, S.Pd. — SMAN 1 Cigugur</span>
+            </div>
+        </header>
+
+        <!-- Area Konten Utama: Terbagi Menjadi 2 Kolom (Kiri & Kanan) -->
+        <main class="flex flex-1 overflow-hidden">
+            
+            <!-- SEPARUH KIRI: Panel Interaktif (Tujuan, Materi, Evaluasi) -->
+            <section class="w-1/2 border-r border-amber-500/20 flex flex-col bg-slate-950/40 relative">
+                
+                <!-- Tab Menu Navigasi -->
+                <div class="flex border-b border-amber-500/10 bg-slate-950/80 p-1 gap-1 shrink-0">
+                    <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-2 px-3 text-xs md:text-sm font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-amber-400 bg-amber-500/10 border border-amber-500/20">
+                        <i class="fa-solid fa-bullseye"></i> <span class="hidden sm:inline">Tujuan</span>
+                    </button>
+                    <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-2 px-3 text-xs md:text-sm font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-amber-200 hover:bg-slate-800">
+                        <i class="fa-solid fa-book-open"></i> <span class="hidden sm:inline">Materi</span>
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="flex-1 py-2 px-3 text-xs md:text-sm font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-amber-200 hover:bg-slate-800">
+                        <i class="fa-solid fa-file-signature"></i> <span class="hidden sm:inline">Evaluasi</span>
+                    </button>
+                </div>
+
+                <!-- Kontainer Konten Tab -->
+                <div class="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar">
+                    
+                    <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                    <div id="content-tujuan" class="space-y-4 animate-fade-in">
+                        <div class="bg-amber-500/5 border border-amber-500/20 rounded-xl p-4">
+                            <h3 class="font-serif text-lg text-amber-300 mb-3 flex items-center gap-2 border-b border-amber-500/20 pb-2">
+                                <i class="fa-solid fa-bullseye text-amber-400"></i> Tujuan Pembelajaran (Fase F)
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                                Setelah mempelajari modul interaktif ini dan melakukan eksplorasi simulasi 3D/AR, peserta didik diharapkan mampu:
+                            </p>
+                            <ul class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                                <li class="flex gap-2.5">
+                                    <span class="text-amber-400 font-bold">1.</span>
+                                    <span>Menganalisis latar belakang bangsa Barat (Spanyol, Portugis, Belanda, dan Inggris) melakukan penjelajahan samudra menuju dunia Timur.</span>
+                                </li>
+                                <li class="flex gap-2.5">
+                                    <span class="text-amber-400 font-bold">2.</span>
+                                    <span>Mengidentifikasi rute dan tokoh-tokoh utama penjelajah samudra melalui model simulasi pelayaran interaktif.</span>
+                                </li>
+                                <li class="flex gap-2.5">
+                                    <span class="text-amber-400 font-bold">3.</span>
+                                    <span>Mengevaluasi dampak kolonialisme awal yang ditimbulkan dari kedatangan bangsa Eropa di Kepulauan Indonesia secara kritis.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="border border-slate-700/50 bg-slate-900/40 rounded-xl p-4">
+                            <h4 class="font-semibold text-sm text-amber-200 mb-2">Petunjuk Penggunaan Media:</h4>
+                            <ol class="list-decimal list-inside text-xs text-slate-400 space-y-1.5 leading-relaxed">
+                                <li>Baca dan pahami ringkasan materi di tab <strong class="text-amber-400/80">"Materi"</strong>.</li>
+                                <li>Gunakan panel kanan untuk mengeksplorasi visualisasi kapal dan rute secara 3D/AR.</li>
+                                <li>Uji pemahaman Anda dengan mengerjakan 10 butir soal di tab <strong class="text-amber-400/80">"Evaluasi"</strong>.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: URAIAN MATERI -->
+                    <div id="content-materi" class="hidden space-y-4 animate-fade-in">
+                        <!-- Sub-menu Materi -->
+                        <div class="flex gap-2 border-b border-slate-800 pb-2 mb-3">
+                            <button onclick="showSubMateri('latar')" id="btn-sub-latar" class="text-xs font-semibold px-3 py-1 rounded bg-amber-500 text-slate-950">Latar Belakang</button>
+                            <button onclick="showSubMateri('tokoh')" id="btn-sub-tokoh" class="text-xs font-semibold px-3 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">Tokoh & Rute</button>
+                            <button onclick="showSubMateri('dampak')" id="btn-sub-dampak" class="text-xs font-semibold px-3 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">Dampak</button>
+                        </div>
+
+                        <!-- Sub-Materi: Latar Belakang -->
+                        <div id="sub-latar" class="space-y-3">
+                            <h4 class="font-serif text-base text-amber-300">Latar Belakang Penjelajahan Samudra</h4>
+                            <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                                Dimulai pada abad ke-15, bangsa Eropa melakukan penjelajahan akibat beberapa faktor pemicu utama, yang biasa diringkas sebagai konsep <strong class="text-amber-400">Gold, Glory, dan Gospel (3G)</strong>:
+                            </p>
+                            <div class="grid grid-cols-1 gap-2.5 my-2">
+                                <div class="bg-slate-900/60 p-2.5 rounded border-l-2 border-amber-500">
+                                    <span class="text-xs font-bold text-amber-400 block">Jatuhnya Konstantinopel (1453)</span>
+                                    <span class="text-xs text-slate-300">Dikuasainya jalur dagang oleh Turki Usmani memutus suplai rempah-rempah ke Eropa, memaksa mereka mencari sumbernya langsung.</span>
+                                </div>
+                                <div class="bg-slate-900/60 p-2.5 rounded border-l-2 border-amber-500">
+                                    <span class="text-xs font-bold text-amber-400 block">Perkembangan Ilmu & Teknologi</span>
+                                    <span class="text-xs text-slate-300">Ditemukannya kompas, navigasi astrolabe, teori heliosentris (bumi bulat), serta pembuatan kapal tangguh berjenis karavel (seperti pada model 3D di kanan).</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi: Tokoh & Rute -->
+                        <div id="sub-tokoh" class="hidden space-y-3">
+                            <h4 class="font-serif text-base text-amber-300">Tokoh Pelopor & Jalur Pelayaran</h4>
+                            <div class="space-y-2 text-xs md:text-sm">
+                                <div class="bg-slate-900/50 p-2.5 rounded border border-slate-800">
+                                    <strong class="text-amber-400">Portugis (Portugal):</strong>
+                                    <ul class="list-disc list-inside pl-2 text-slate-300 mt-1 space-y-1">
+                                        <li>Bartholomeu Dias (1487): Sampai di Tanjung Harapan.</li>
+                                        <li>Vasco da Gama (1497): Berhasil mencapai Calicut, India.</li>
+                                        <li>Alfonso de Albuquerque (1511): Menaklukkan Malaka.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-900/50 p-2.5 rounded border border-slate-800">
+                                    <strong class="text-amber-400">Spanyol:</strong>
+                                    <ul class="list-disc list-inside pl-2 text-slate-300 mt-1 space-y-1">
+                                        <li>Christopher Columbus (1492): Menemukan benua Amerika.</li>
+                                        <li>Ferdinand Magellan & Elcano (1519-1522): Pelayaran keliling dunia pertama, tiba di Maluku pada 1521.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-900/50 p-2.5 rounded border border-slate-800">
+                                    <strong class="text-amber-400">Belanda:</strong>
+                                    <ul class="list-disc list-inside pl-2 text-slate-300 mt-1 space-y-1">
+                                        <li>Cornelis de Houtman (1596): Mendarat pertama kali di Banten.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi: Dampak -->
+                        <div id="sub-dampak" class="hidden space-y-3">
+                            <h4 class="font-serif text-base text-amber-300">Dampak Kolonialisme Awal</h4>
+                            <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                                Kedatangan bangsa Barat awalnya disambut baik demi perdagangan. Namun, kepentingan menguasai komoditas berharga memicu terjadinya monopoli perdagangan rempah-rempah, perebutan wilayah kekuasaan, pendirian benteng pertahanan, hingga konflik bersenjata dengan kerajaan-kerajaan lokal di Nusantara.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: EVALUASI (10 SOAL PILIHAN GANDA) -->
+                    <div id="content-evaluasi" class="hidden space-y-4 animate-fade-in">
+                        
+                        <!-- Header Skor / Status Evaluasi -->
+                        <div id="evaluasi-intro" class="bg-slate-900/60 border border-slate-700 rounded-xl p-4 text-center space-y-3">
+                            <i class="fa-solid fa-graduation-cap text-amber-400 text-3xl"></i>
+                            <h4 class="font-serif text-base text-amber-300">Uji Kompetensi Mandiri</h4>
+                            <p class="text-xs text-slate-300">
+                                Evaluasi ini terdiri dari 10 soal pilihan ganda dengan 5 opsi jawaban untuk mengukur pemahaman Anda mengenai sejarah Penjelajahan Samudra.
+                            </p>
+                            <button onclick="startQuiz()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-5 py-2.5 rounded-lg transition-all shadow-lg shadow-amber-500/20 uppercase tracking-wider">
+                                Mulai Kuis Sekarang
+                            </button>
+                        </div>
+
+                        <!-- Area Tampilan Soal Kuis -->
+                        <div id="quiz-container" class="hidden space-y-4">
+                            <!-- Progress Bar -->
+                            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                                <span>Progres: <strong id="current-question-num" class="text-amber-400">1</strong> dari 10 Soal</span>
+                                <span id="quiz-timer">Skor Sementara: <strong id="live-score" class="text-emerald-400">0</strong></span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                                <div id="quiz-progress-bar" class="bg-amber-500 h-1.5 transition-all duration-300" style="width: 10%"></div>
+                            </div>
+
+                            <!-- Box Pertanyaan -->
+                            <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-4">
+                                <p id="question-text" class="text-xs md:text-sm text-slate-100 font-medium leading-relaxed">
+                                    Pertanyaan akan dimuat di sini...
+                                </p>
+                            </div>
+
+                            <!-- Pilihan Jawaban (A-E) -->
+                            <div class="space-y-2" id="options-container">
+                                <!-- Tombol opsi akan dibuat dinamis lewat JavaScript -->
+                            </div>
+
+                            <!-- Tombol Navigasi Kuis -->
+                            <div class="flex justify-between items-center pt-2">
+                                <div id="feedback-message" class="text-xs font-semibold transition-all duration-300"></div>
+                                <button id="btn-next" onclick="nextQuestion()" class="hidden bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg transition-all">
+                                    Pertanyaan Berikutnya <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Halaman Hasil / Nilai Akhir -->
+                        <div id="quiz-result-container" class="hidden bg-slate-900/80 border-2 border-amber-500/30 rounded-2xl p-6 text-center space-y-4">
+                            <h4 class="font-serif text-lg text-amber-300">Hasil Evaluasi Belajar</h4>
+                            
+                            <div class="inline-flex items-center justify-center relative w-24 h-24 rounded-full border-4 border-amber-500/20 bg-slate-950">
+                                <div class="text-center">
+                                    <span id="final-score" class="text-2xl md:text-3xl font-black text-amber-400">0</span>
+                                    <span class="text-slate-500 text-xxs block">Skor Akhir</span>
+                                </div>
+                            </div>
+
+                            <p id="evaluation-summary" class="text-xs md:text-sm text-slate-300 max-w-xs mx-auto">
+                                analisis ketuntasan belajar...
+                            </p>
+
+                            <div class="bg-slate-950/60 p-3 rounded-lg text-left text-xs text-slate-400 space-y-1 max-w-sm mx-auto">
+                                <div class="flex justify-between"><span>Benar:</span> <span id="summary-correct" class="text-emerald-400 font-bold">0</span></div>
+                                <div class="flex justify-between"><span>Salah:</span> <span id="summary-wrong" class="text-rose-400 font-bold">0</span></div>
+                                <div class="flex justify-between"><span>Ketuntasan (KKTP 75):</span> <span id="summary-status" class="font-bold">Belum Tuntas</span></div>
+                            </div>
+
+                            <button onclick="restartQuiz()" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold text-xs px-4 py-2 rounded-lg transition-all">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Ulangi Kuis
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Footer Penyusun di Bagian Kiri -->
+                <div class="bg-slate-950/80 px-4 py-2 border-t border-amber-500/10 text-center shrink-0">
+                    <p class="text-[10px] text-slate-400">
+                        &copy; 2026 SMAN 1 Cigugur • Dikembangkan oleh <strong class="text-amber-400/80">Wiwi Sumini</strong>
+                    </p>
+                </div>
+            </section>
+
+            <!-- SEPARUH KANAN FULL: Simulasi Penjelajahan Samudra 3D/AR (Embed Assemblr Edu) -->
+            <section class="w-1/2 h-full bg-slate-950 relative flex flex-col">
+                
+                <!-- Overlay Header Simulasi -->
+                <div class="absolute top-3 left-3 z-10 bg-slate-950/90 border border-amber-500/30 rounded-lg p-2.5 max-w-xs backdrop-blur-sm pointer-events-none shadow-lg">
+                    <span class="text-[9px] uppercase tracking-widest text-amber-400 font-bold block mb-0.5 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> 3D / AR Interactive Space
+                    </span>
+                    <h4 class="text-xs font-bold text-slate-100 font-serif">Simulasi Kapal Penjelajah (Caravel)</h4>
+                    <p class="text-[10px] text-slate-400 mt-1 leading-normal">
+                        Gunakan mouse/sentuhan di kanan untuk memutar kemudi, mengamati detail kapal, dan memperbesar sudut visualisasi kapal penjelajah samudera.
+                    </p>
+                </div>
+
+                <!-- Kontainer Iframe Assemblr Edu (Embed Sesuai Permintaan) -->
+                <div class="flex-1 w-full h-full relative overflow-hidden bg-radial-dark">
+                    <iframe 
+                        src="https://viewer.assemblrworld.com/Embed/-xjGnrsKa6jor8qKj24Q" 
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowfullscreen
+                        class="w-full h-full border-0"
+                        title="Assemblr Edu 3D Viewer - Kapal Penjelajah Samudra">
+                    </iframe>
+                </div>
+
+                <!-- Indikator Navigasi / Info Tambahan AR -->
+                <div class="absolute bottom-3 right-3 z-10 flex gap-2">
+                    <button onclick="toggleFullscreenSimulator()" class="bg-slate-900/90 hover:bg-amber-500 hover:text-slate-950 text-slate-200 border border-amber-500/30 p-2 rounded-lg transition-all text-xs flex items-center gap-1 backdrop-blur-sm shadow-md" title="Perbesar Layar">
+                        <i class="fa-solid fa-expand"></i> <span class="hidden md:inline text-[10px]">Layar Penuh</span>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script Logika & Data -->
+    <script>
+        // ------------------ DATA SOAL EVALUASI (10 SOAL) ------------------
+        const quizData = [
+            {
+                question: "Faktor utama yang memicu bangsa-bangsa Barat untuk mencari rute baru perdagangan langsung ke dunia Timur pada abad ke-15 adalah...",
+                options: [
+                    "A. Jatuhnya kota pelabuhan Konstantinopel ke tangan Kesultanan Turki Usmani pada tahun 1453",
+                    "B. Terjadinya wabah penyakit Black Death di seluruh daratan Eropa",
+                    "C. Keinginan menyebarkan paham renaissance dan humanisme ke luar benua Eropa",
+                    "D. Ditandatanganinya Perjanjian Tordesillas oleh Paus Alexander VI",
+                    "E. Kekalahan Spanyol dalam perang melawan armada laut Inggris"
+                ],
+                correct: 0,
+                explanation: "Jatuhnya Konstantinopel (1453) ke Turki Usmani menyebabkan terputusnya jalur suplai rempah-rempah Eropa, memaksa mereka berlayar mencari produsen aslinya."
+            },
+            {
+                question: "Slogan legendaris penjelajahan samudra yang melambangkan kejayaan negara asal, perluasan wilayah, dan hegemoni politik adalah...",
+                options: [
+                    "A. Gold",
+                    "B. Glory",
+                    "C. Gospel",
+                    "D. Gesta Dei",
+                    "E. Geopolitics"
+                ],
+                correct: 1,
+                explanation: "Glory bermakna kejayaan, kekuasaan, keharuman nama bangsa, serta ambisi menjadi imperium penjajah yang disegani dunia."
+            },
+            {
+                question: "Peta pelayaran bangsa Portugis dirintis pertama kali menuju ujung selatan Afrika oleh penjelajah yang berhasil menemukan Tanjung Harapan pada tahun 1487, yaitu...",
+                options: [
+                    "A. Vasco da Gama",
+                    "B. Alfonso de Albuquerque",
+                    "C. Bartholomeu Dias",
+                    "D. Fransisco de Almeida",
+                    "E. Sebastian del Cano"
+                ],
+                correct: 2,
+                explanation: "Bartholomeu Dias memimpin ekspedisi Portugis pertama yang berhasil memetakan wilayah hingga mencapai ujung selatan Benua Afrika (Tanjung Harapan) sebelum kembali."
+            },
+            {
+                question: "Mengapa Christopher Columbus mengajukan ekspedisi ke arah Barat samudera Atlantik untuk menuju Asia, bukannya ke arah Timur menyusuri benua Afrika?",
+                options: [
+                    "A. Menghindari armada militer Portugis yang menguasai rute pelayaran jalur Selatan",
+                    "B. Berdasarkan keyakinan bahwa bumi bulat (teori Heliosentris) sehingga Asia bisa dicapai lewat Barat",
+                    "C. Adanya perintah rahasia dari Ratu Isabella untuk menemukan benua baru",
+                    "D. Rute barat dinilai bebas badai tropis jika dibandingkan rute selatan benua Afrika",
+                    "E. Columbus mengikuti petunjuk peta kuno bikinan biksu dari dinasti Ming"
+                ],
+                correct: 1,
+                explanation: "Columbus meyakini teori bumi itu bulat, sehingga bila ia berlayar ke arah barat melintasi samudera Atlantik secara konstan, ia akan mendarat di pantai timur benua Asia."
+            },
+            {
+                question: "Tokoh utama pelaut Spanyol yang ekspedisinya berhasil menyelesaikan pelayaran keliling dunia pertama kali, meskipun ia sendiri tewas terbunuh di Filipina adalah...",
+                options: [
+                    "A. Hernan Cortes",
+                    "B. Fransisco Pizarro",
+                    "C. Amerigo Vespucci",
+                    "D. Ferdinand Magellan",
+                    "E. Vasco Nunez de Balboa"
+                ],
+                correct: 3,
+                explanation: "Ferdinand Magellan memimpin armada armada pelayaran Spanyol keliling dunia pertama. Namun, ia gugur di pertempuran Mactan (Filipina), pelayaran kemudian diselesaikan oleh Sebastian del Cano."
+            },
+            {
+                question: "Bangsa Eropa yang pertama kali mendarat di pelabuhan Banten pada tahun 1596 di bawah pimpinan Cornelis de Houtman adalah...",
+                options: [
+                    "A. Inggris",
+                    "B. Belanda",
+                    "C. Portugis",
+                    "D. Spanyol",
+                    "E. Prancis"
+                ],
+                correct: 1,
+                explanation: "Belanda mendarat pertama kali di Nusantara di Banten pada tahun 1596, dipimpin oleh nakhoda Cornelis de Houtman."
+            },
+            {
+                question: "Perjanjian Tordesillas tahun 1494 membagi dunia luar Eropa menjadi dua zona kekuasaan penjelajahan demi mencegah konflik bersenjata antara dua negara Katolik pelopor, yaitu...",
+                options: [
+                    "A. Portugis dan Belanda",
+                    "B. Spanyol dan Inggris",
+                    "C. Portugis dan Spanyol",
+                    "D. Belanda dan Inggris",
+                    "E. Spanyol dan Prancis"
+                ],
+                correct: 2,
+                explanation: "Perjanjian Tordesillas ditandatangani untuk membagi belahan bumi di luar Eropa menjadi milik eksklusif antara imperium Portugis dan Spanyol."
+            },
+            {
+                question: "Jenis kapal layar bertiang tiga berukuran sedang yang sangat tangguh untuk membelah ombak besar samudra Atlantik, seperti dalam visualisasi model 3D di samping dinamakan...",
+                options: [
+                    "A. Galleon",
+                    "B. Dhow",
+                    "C. Karavel (Caravel)",
+                    "D. Pinisi",
+                    "E. Junk"
+                ],
+                correct: 2,
+                explanation: "Karavel (Caravel) adalah tipe kapal layar kecil hingga sedang yang dikembangkan bangsa Portugis di abad ke-15 untuk menjelajah samudra jauh."
+            },
+            {
+                question: "Pada tahun 1511, Portugis berhasil merebut pelabuhan strategis di Semenanjung Melaka di bawah komando panglima perang...",
+                options: [
+                    "A. Vasco da Gama",
+                    "B. Alfonso de Albuquerque",
+                    "C. Lopo Soares de Albergaria",
+                    "D. Duarte Barbosa",
+                    "E. Joao de Barros"
+                ],
+                correct: 1,
+                explanation: "Alfonso de Albuquerque memimpin armada Portugis menyerbu dan merebut bandar perdagangan internasional terpenting di Asia, Malaka, pada tahun 1511."
+            },
+            {
+                question: "Dampak politis yang sangat merugikan bagi kerajaan-kerajaan lokal di Indonesia akibat kedatangan bangsa Barat adalah...",
+                options: [
+                    "A. Masuknya sistem birokrasi kerajaan Hindu-Buddha yang baru",
+                    "B. Pengurangan pungutan pajak bagi rakyat jelata",
+                    "C. Penerapan taktik Devide et Impera (adu domba) yang merusak kedaulatan internal",
+                    "D. Meningkatnya perdagangan rempah-rempah yang merata bagi seluruh pribumi",
+                    "E. Terjadinya asimilasi kebudayaan barat modern yang menguntungkan raja"
+                ],
+                correct: 2,
+                explanation: "Dampak politik kolonialisme paling merusak adalah diterapkannya taktik adu domba (Devide et Impera) guna memecah-belah internal kerajaan lokal agar mudah dikuasai."
+            }
+        ];
+
+        // State Kuis
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedOption = null;
+        let answered = false;
+
+        // ------------------ SISTEM TAB NAVIGASI ------------------
+        function switchTab(tabName) {
+            // Sembunyikan semua tab konten
+            document.getElementById('content-tujuan').classList.add('hidden');
+            document.getElementById('content-materi').classList.add('hidden');
+            document.getElementById('content-evaluasi').classList.add('hidden');
+
+            // Hapus kelas aktif di tombol tab
+            document.getElementById('tab-tujuan').className = "flex-1 py-2 px-3 text-xs md:text-sm font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-amber-200 hover:bg-slate-800";
+            document.getElementById('tab-materi').className = "flex-1 py-2 px-3 text-xs md:text-sm font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-amber-200 hover:bg-slate-800";
+            document.getElementById('tab-evaluasi').className = "flex-1 py-2 px-3 text-xs md:text-sm font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-amber-200 hover:bg-slate-800";
+
+            // Tampilkan tab yang dipilih & aktifkan tombolnya
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`).className = "flex-1 py-2 px-3 text-xs md:text-sm font-medium rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-amber-400 bg-amber-500/10 border border-amber-500/20";
+        }
+
+        // Sub-Materi Navigasi
+        function showSubMateri(subId) {
+            document.getElementById('sub-latar').classList.add('hidden');
+            document.getElementById('sub-tokoh').classList.add('hidden');
+            document.getElementById('sub-dampak').classList.add('hidden');
+
+            document.getElementById('btn-sub-latar').className = "text-xs font-semibold px-3 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700";
+            document.getElementById('btn-sub-tokoh').className = "text-xs font-semibold px-3 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700";
+            document.getElementById('btn-sub-dampak').className = "text-xs font-semibold px-3 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700";
+
+            document.getElementById(`sub-${subId}`).classList.remove('hidden');
+            document.getElementById(`btn-sub-${subId}`).className = "text-xs font-semibold px-3 py-1 rounded bg-amber-500 text-slate-950";
+        }
+
+        // ------------------ LOGIKA EVALUASI (QUIZ) ------------------
+        function startQuiz() {
+            document.getElementById('evaluasi-intro').classList.add('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            currentQuestion = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            selectedOption = null;
+            document.getElementById('btn-next').classList.add('hidden');
+            document.getElementById('feedback-message').innerHTML = '';
+            
+            // Progress Update
+            document.getElementById('current-question-num').innerText = currentQuestion + 1;
+            document.getElementById('live-score').innerText = score;
+            const progressPercentage = ((currentQuestion + 1) / quizData.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercentage}%`;
+
+            const currentData = quizData[currentQuestion];
+            document.getElementById('question-text').innerText = `${currentQuestion + 1}. ${currentData.question}`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            currentData.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left text-xs p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:bg-slate-900 transition-all duration-200 text-slate-300 flex gap-2";
+                btn.innerHTML = `<span class="font-bold text-amber-400 select-none">${String.fromCharCode(65 + index)}.</span> <span>${option.substring(3)}</span>`;
+                btn.onclick = () => selectOption(index);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(index) {
+            if (answered) return;
+            selectedOption = index;
+            checkAnswer();
+        }
+
+        function checkAnswer() {
+            answered = true;
+            const currentData = quizData[currentQuestion];
+            const options = document.getElementById('options-container').children;
+
+            if (selectedOption === currentData.correct) {
+                // Jawaban Benar
+                options[selectedOption].classList.remove('border-slate-800', 'bg-slate-950/60');
+                options[selectedOption].classList.add('border-emerald-500', 'bg-emerald-950/40', 'text-emerald-300');
+                score += 10;
+                document.getElementById('live-score').innerText = score;
+                document.getElementById('feedback-message').innerHTML = `<span class="text-emerald-400"><i class="fa-solid fa-circle-check"></i> Hebat! Jawaban Anda benar.</span>`;
+            } else {
+                // Jawaban Salah
+                options[selectedOption].classList.remove('border-slate-800', 'bg-slate-950/60');
+                options[selectedOption].classList.add('border-rose-500', 'bg-rose-950/40', 'text-rose-300');
+
+                // Tunjukkan jawaban yang benar
+                options[currentData.correct].classList.remove('border-slate-800', 'bg-slate-950/60');
+                options[currentData.correct].classList.add('border-emerald-500', 'bg-emerald-950/20', 'text-emerald-400');
+                
+                document.getElementById('feedback-message').innerHTML = `<span class="text-rose-400"><i class="fa-solid fa-circle-xmark"></i> Kurang tepat.</span>`;
+            }
+
+            // Tampilkan penjelasan singkat di bawah
+            const explanationDiv = document.createElement('div');
+            explanationDiv.className = "text-[11px] text-slate-400 italic bg-slate-900/30 p-2.5 rounded border-l border-amber-500/50 mt-2";
+            explanationDiv.innerHTML = `<strong>Kunci Jawaban:</strong> ${currentData.explanation}`;
+            document.getElementById('options-container').appendChild(explanationDiv);
+
+            // Munculkan tombol Lanjut
+            document.getElementById('btn-next').classList.remove('hidden');
+            if (currentQuestion === quizData.length - 1) {
+                document.getElementById('btn-next').innerHTML = `Selesaikan Evaluasi <i class="fa-solid fa-flag-checkered ml-1"></i>`;
+            } else {
+                document.getElementById('btn-next').innerHTML = `Pertanyaan Berikutnya <i class="fa-solid fa-arrow-right ml-1"></i>`;
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result-container').classList.remove('hidden');
+
+            document.getElementById('final-score').innerText = score;
+            
+            const correctCount = score / 10;
+            const wrongCount = quizData.length - correctCount;
+            document.getElementById('summary-correct').innerText = correctCount;
+            document.getElementById('summary-wrong').innerText = wrongCount;
+
+            const isPassed = score >= 75;
+            const statusElement = document.getElementById('summary-status');
+            const summaryText = document.getElementById('evaluation-summary');
+
+            if (isPassed) {
+                statusElement.innerText = "Tuntas (Selamat!)";
+                statusElement.className = "text-emerald-400 font-bold";
+                summaryText.innerText = "Selamat! Anda telah memahami materi Penjelajahan Samudra Fase F dengan sangat baik.";
+            } else {
+                statusElement.innerText = "Belum Tuntas (Remedial)";
+                statusElement.className = "text-amber-400 font-bold";
+                summaryText.innerText = "Silakan pelajari kembali ringkasan materi dan coba interaksi simulasi 3D di samping sebelum mengulang kuis.";
+            }
+        }
+
+        function restartQuiz() {
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            startQuiz();
+        }
+
+        // ------------------ INTERAKSI SIMULATOR FULLSCREEN ------------------
+        function toggleFullscreenSimulator() {
+            const iframe = document.querySelector('iframe');
+            if (iframe.requestFullscreen) {
+                iframe.requestFullscreen();
+            } else if (iframe.webkitRequestFullscreen) { /* Safari */
+                iframe.webkitRequestFullscreen();
+            } else if (iframe.msRequestFullscreen) { /* IE11 */
+                iframe.msRequestFullscreen();
+            }
+        }
+    </script>
+</body>
+</html>
